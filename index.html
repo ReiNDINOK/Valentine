@@ -1,47 +1,1146 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Будешь ли ты моей валентинкой?</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            height: 100vh;
-            background-color: #f8f8f8;
-        }
-        h1 {
-            color: #e63946;
-        }
-        button {
-            margin: 10px;
-            padding: 10px 20px;
-            font-size: 16px;
-            cursor: pointer;
-            border: none;
-            border-radius: 5px;
-            background-color: #f1faee;
-            transition: background-color 0.3s;
-        }
-        button:hover {
-            background-color: #a8dadc;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Индукция | Метод математической индукции — 9 «Б»</title>
+  <style>
+    :root {
+      --bg-page: #f4f6fb;
+      --bg-card: #ffffff;
+      --bg-subtle: #eef2ff;
+      --bg-muted: #f8fafc;
+      --primary: #3730a3;
+      --primary-hover: #312e81;
+      --primary-light: #e0e7ff;
+      --accent: #0f766e;
+      --accent-light: #ccfbf1;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --amber-border: #f59e0b;
+      --text-main: #0f172a;
+      --text-sec: #475569;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 20px rgba(30, 41, 59, 0.08);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      padding: 0 0 48px;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      font-size: 16px;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 100%);
+      color: #ffffff;
+      padding: 16px 16px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 12px rgba(30, 27, 75, 0.2);
+    }
+    .topbar-inner { max-width: 680px; margin: 0 auto; }
+    .topbar-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .brand-title { font-size: 1.12rem; font-weight: 800; letter-spacing: -0.01em; margin: 0; }
+    .brand-sub { font-size: 0.78rem; color: #c7d2fe; margin-top: 2px; }
+    .score-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 12px; }
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #e0e7ff;
+      padding: 9px 4px;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+      line-height: 1.2;
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      border-color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+    .tab-btn .tab-num { font-size: 0.68rem; opacity: 0.8; text-transform: uppercase; letter-spacing: 0.03em; }
+
+    .container { max-width: 680px; margin: 0 auto; padding: 16px; }
+    .section-panel { display: none; animation: fadeIn 0.25s ease; }
+    .section-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+    .card-title { font-size: 1.08rem; font-weight: 800; color: var(--text-main); margin: 0; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-indigo { background: var(--primary-light); color: var(--primary); }
+    .badge-green { background: var(--accent-light); color: var(--accent); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); }
+
+    .math-box {
+      background: var(--bg-muted);
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin: 10px 0;
+      overflow-x: auto;
+    }
+    .math-highlight { color: var(--primary); font-weight: 800; }
+    .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 3px; font-size: 0.9em; line-height: 1.1; }
+    .frac-top { border-bottom: 1.5px solid currentColor; padding: 0 4px 2px; }
+    .frac-bot { padding: 2px 4px 0; }
+
+    /* Домино */
+    .domino-stage {
+      background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 12px 14px;
+      margin: 12px 0;
+      text-align: center;
+    }
+    .domino-row {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      height: 105px;
+      gap: 14px;
+      padding: 0 8px 8px;
+      border-bottom: 4px solid #64748b;
+      margin-bottom: 14px;
+      position: relative;
+    }
+    .domino-row.broken-gap .domino-tile:nth-child(4) { margin-left: 26px; }
+    .domino-tile {
+      width: 24px;
+      height: 76px;
+      background: #1e293b;
+      border: 2px solid #0f172a;
+      border-radius: 6px;
+      position: relative;
+      transform-origin: bottom right;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 2px;
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      box-shadow: 2px 2px 5px rgba(0,0,0,0.18);
+    }
+    .domino-tile::after { content: ""; width: 14px; height: 1.5px; background: rgba(255, 255, 255, 0.35); position: absolute; top: 50%; }
+    .domino-tile.fallen { transform: rotate(66deg); background: var(--primary); border-color: var(--primary-hover); }
+    .domino-tile.stopped { background: #0f766e; border-color: #115e59; }
+    .domino-controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.94rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      min-height: 46px;
+      transition: transform 0.1s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #ffffff; box-shadow: 0 3px 10px rgba(55, 48, 163, 0.25); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: var(--bg-subtle); color: var(--primary); border: 1.5px solid #c7d2fe; }
+    .btn-outline { background: #ffffff; color: var(--text-main); border: 1.5px solid var(--border); }
+    .btn-success { background: var(--accent); color: #ffffff; }
+    .btn-block { width: 100%; }
+    .btn-sm { padding: 8px 12px; font-size: 0.84rem; min-height: 38px; }
+    .btn:disabled { opacity: 0.6; cursor: default; }
+
+    .algo-step { display: flex; gap: 12px; padding: 12px; border-radius: var(--radius-md); background: var(--bg-muted); border-left: 4px solid var(--primary); margin-bottom: 10px; }
+    .algo-num { width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: #ffffff; font-weight: 800; font-size: 0.88rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+    .algo-content h4 { margin: 0 0 4px; font-size: 0.96rem; color: var(--primary); }
+    .algo-content p { margin: 0; font-size: 0.9rem; color: var(--text-sec); }
+
+    .example-toggle {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-subtle);
+      border: 1.5px solid #c7d2fe;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .example-body { display: none; margin-top: 10px; padding-top: 6px; }
+    .example-body.open { display: block; }
+
+    /* Конструктор / вопросы */
+    .step-block { border: 1.5px solid var(--border-light); border-radius: var(--radius-md); padding: 14px; margin-bottom: 12px; background: #ffffff; transition: border-color 0.25s, background-color 0.25s; }
+    .step-block.solved { border-color: var(--accent); background: #f0fdfa; }
+    .step-block.locked { opacity: 0.55; pointer-events: none; background: var(--bg-muted); }
+    .step-label { font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--primary); margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .option-grid { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .option-btn {
+      text-align: left;
+      background: var(--bg-muted);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      line-height: 1.4;
+      min-height: 46px;
+      font-family: inherit;
+    }
+    .option-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--bg-subtle); }
+    .option-btn.picked { border-color: var(--primary); background: var(--bg-subtle); font-weight: 800; }
+    .option-btn.correct { background: var(--accent-light); border-color: var(--accent); color: #064e3b; font-weight: 700; }
+    .option-btn.wrong { background: var(--amber-bg); border-color: var(--amber-border); color: #78350f; }
+
+    .feedback-msg { margin-top: 8px; padding: 9px 12px; border-radius: var(--radius-sm); font-size: 0.86rem; font-weight: 600; display: none; }
+    .feedback-msg.show { display: block; }
+    .feedback-msg.ok { background: var(--accent-light); color: #065f46; }
+    .feedback-msg.hint { background: var(--amber-bg); color: #92400e; }
+
+    /* Честность */
+    .honesty-banner {
+      background: var(--amber-bg);
+      border: 1.5px solid var(--amber-border);
+      color: #78350f;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      display: none;
+      align-items: flex-start;
+      gap: 10px;
+      animation: fadeIn 0.3s ease;
+    }
+    .honesty-banner.visible { display: flex; }
+    .honesty-info-box { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; border-radius: var(--radius-md); padding: 11px 13px; font-size: 0.85rem; margin-bottom: 14px; display: flex; align-items: flex-start; gap: 9px; }
+
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 520px;
+      background: #ffffff;
+      border: 1.5px solid var(--amber-border);
+      color: #78350f;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      z-index: 90;
+      display: none;
+    }
+
+    .input-group { margin-bottom: 14px; }
+    .input-label { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; color: var(--text-main); }
+    .text-input { width: 100%; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: var(--radius-md); font-size: 1rem; font-family: inherit; color: var(--text-main); background: #ffffff; }
+    .text-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(55, 48, 163, 0.14); }
+
+    .level-cards { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 14px; }
+    .level-card { border: 2px solid var(--border-light); border-radius: var(--radius-md); padding: 13px 14px; cursor: pointer; transition: all 0.2s ease; background: #ffffff; }
+    .level-card.selected { border-color: var(--primary); background: var(--bg-subtle); }
+    .level-card.disabled { cursor: default; opacity: 0.6; }
+    .level-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .level-name { font-weight: 800; font-size: 0.98rem; color: var(--text-main); }
+
+    .checkbox-row { display: flex; align-items: flex-start; gap: 10px; background: var(--bg-muted); border: 1.5px solid var(--border); padding: 12px; border-radius: var(--radius-md); margin: 14px 0; cursor: pointer; }
+    .checkbox-row input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--primary); flex-shrink: 0; margin-top: 2px; cursor: pointer; }
+    .checkbox-row span { font-size: 0.88rem; font-weight: 600; color: var(--text-main); }
+
+    /* Лестница и карточка */
+    .ladder-wrap { display: flex; flex-direction: column-reverse; gap: 10px; margin: 14px 0; }
+    .ladder-step { border: 2px solid var(--border); border-radius: var(--radius-md); padding: 13px 14px; background: #ffffff; cursor: pointer; display: flex; align-items: center; gap: 12px; transition: all 0.2s ease; }
+    .ladder-step.chosen { border-color: var(--accent); background: #f0fdfa; box-shadow: 0 4px 12px rgba(15, 118, 110, 0.12); }
+    .ladder-badge { width: 34px; height: 34px; border-radius: 10px; background: var(--bg-subtle); color: var(--primary); font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .ladder-step.chosen .ladder-badge { background: var(--accent); color: #ffffff; }
+
+    .teacher-ticket { background: linear-gradient(145deg, #1e1b4b 0%, #312e81 100%); color: #ffffff; border-radius: 18px; padding: 20px 18px; box-shadow: var(--shadow-md); position: relative; overflow: hidden; }
+    .ticket-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 1px dashed rgba(255, 255, 255, 0.28); padding-bottom: 12px; margin-bottom: 14px; }
+    .ticket-code { font-family: var(--font-mono); background: rgba(255, 255, 255, 0.16); padding: 5px 10px; border-radius: 8px; font-size: 0.92rem; font-weight: 800; letter-spacing: 0.05em; color: #fde68a; }
+    .ticket-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .ticket-item { background: rgba(255, 255, 255, 0.09); padding: 10px 12px; border-radius: 10px; }
+    .ticket-item-label { font-size: 0.72rem; text-transform: uppercase; color: #c7d2fe; letter-spacing: 0.04em; }
+    .ticket-item-val { font-size: 0.98rem; font-weight: 800; margin-top: 2px; }
+    .ticket-total { background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(52, 211, 153, 0.45); border-radius: 12px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .ticket-honesty { background: rgba(255, 255, 255, 0.12); border-radius: 10px; padding: 10px 12px; font-size: 0.84rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+    .reset-footer { text-align: center; margin-top: 28px; }
+    .reset-link { background: none; border: none; color: var(--text-muted); font-size: 0.8rem; text-decoration: underline; cursor: pointer; padding: 8px 12px; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background: #ffffff; border-radius: 16px; padding: 20px; max-width: 380px; width: 100%; box-shadow: var(--shadow-md); }
+  </style>
 </head>
 <body>
-    <h1>Будешь ли ты моей валентинкой?</h1>
-    <button onclick="showAnswer('Да! ❤️')">Да!</button>
-    <button onclick="showAnswer('Нет. 😢')">Нет.</button>
-    <p id="answer" style="font-size: 24px; margin-top: 20px;"></p>
 
-    <script>
-        function showAnswer(answer) {
-            document.getElementById('answer').innerText = answer;
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row">
+        <div>
+          <h1 class="brand-title">Индукция</h1>
+          <div class="brand-sub">Алгебра • 9 «Б» класс • 03.12.2026</div>
+        </div>
+        <div class="score-pill" aria-label="Текущие баллы">
+          <span>Баллы:</span>
+          <span id="totalScoreDisplay">0 / 10</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="tab1" onclick="switchTab('tab1')">
+          <span class="tab-num">Этап 1</span>
+          <span>Шпаргалка</span>
+        </button>
+        <button class="tab-btn" data-tab="tab2" onclick="switchTab('tab2')">
+          <span class="tab-num">Этап 2</span>
+          <span>Конструктор</span>
+        </button>
+        <button class="tab-btn" data-tab="tab3" onclick="switchTab('tab3')">
+          <span class="tab-num">Этап 3</span>
+          <span>ФО</span>
+        </button>
+        <button class="tab-btn" data-tab="tab4" onclick="switchTab('tab4')">
+          <span class="tab-num">Этап 4</span>
+          <span>Итог</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section id="tab1" class="section-panel active">
+      <p class="input-label">0–12 минут • Старт и образец</p><div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Принцип домино в математике</h2>
+          <span class="badge badge-indigo">Модель</span>
+        </div>
+        <p style="margin-top:0; font-size:0.92rem; color:var(--text-sec);">
+          Чтобы падение дошло до любой выбранной костяшки, нужны <strong>два условия</strong>: упала первая костяшка и каждая следующая стоит достаточно близко к предыдущей.
+        </p>
+
+        <div class="domino-stage">
+          <div class="domino-row" id="dominoRow">
+            <div class="domino-tile" id="dom1">1</div>
+            <div class="domino-tile" id="dom2">2</div>
+            <div class="domino-tile" id="dom3">3</div>
+            <div class="domino-tile" id="dom4">4</div>
+            <div class="domino-tile" id="dom5">5</div>
+            <div class="domino-tile" id="dom6">n</div>
+          </div>
+          <div id="dominoCaption" style="font-size:0.84rem; font-weight:600; color:var(--primary); margin-bottom:10px;">
+            Нажми «Толкнуть №1», чтобы запустить индукцию!
+          </div>
+          <div class="domino-controls">
+            <button class="btn btn-primary btn-sm" onclick="runDomino(false)">Толкнуть №1 (Норма)</button>
+            <button class="btn btn-outline btn-sm" onclick="runDomino(true)">Разрыв после №3</button>
+            <button class="btn btn-secondary btn-sm" onclick="resetDomino()">Сброс</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Алгоритм 3 шагов ММИ</h2>
+          <span class="badge badge-green">Опора</span>
+        </div>
+
+        <div class="algo-step">
+          <div class="algo-num">1</div>
+          <div class="algo-content">
+            <h4>База индукции (n = 1)</h4>
+            <p>Проверяем, что утверждение верно для самого первого натурального числа (обычно <strong>n = 1</strong>).</p>
+          </div>
+        </div>
+        <div class="algo-step">
+          <div class="algo-num">2</div>
+          <div class="algo-content">
+            <h4>Индуктивное предположение (n = k)</h4>
+            <p>Допускаем, что формула или свойство верно для произвольного натурального числа <strong>n = k</strong>.</p>
+          </div>
+        </div>
+        <div class="algo-step">
+          <div class="algo-num">3</div>
+          <div class="algo-content">
+            <h4>Индуктивный шаг (n = k + 1)</h4>
+            <p>Доказываем утверждение для следующего числа <strong>n = k + 1</strong>, обязательно используя равенство из шага 2.</p>
+          </div>
+        </div>
+
+        <button class="example-toggle" onclick="toggleExample()" aria-expanded="false" id="exampleBtn">
+          <span>Эталонный разбор: 1 + 3 + ... + (2n − 1) = n²</span>
+          <span id="exampleArrow">▼</span>
+        </button>
+
+        <div class="example-body" id="exampleBody">
+          <div class="math-box">
+            <strong>Шаг 1 (n = 1):</strong><br>
+            Слева: 2·1 − 1 = <span class="math-highlight">1</span>. Справа: 1² = <span class="math-highlight">1</span>. (1 = 1 — верно).
+          </div>
+          <div class="math-box">
+            <strong>Шаг 2 (n = k):</strong><br>
+            Пусть 1 + 3 + 5 + ... + (2k − 1) = <span class="math-highlight">k²</span>.
+          </div>
+          <div class="math-box">
+            <strong>Шаг 3 (n = k + 1):</strong><br>
+            1 + 3 + ... + (2k − 1) + (2k + 1) = <span class="math-highlight">k²</span> + 2k + 1 = <span class="math-highlight">(k + 1)²</span>. Ч.т.д.!
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-block" onclick="switchTab('tab2')">
+        Перейти к Этапу 2: Конструктор доказательств →
+      </button>
+    </section>
+
+    <section id="tab2" class="section-panel">
+      <p class="input-label">12–21 минута • Конструктор</p><div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Задача 1. Тождество</h2>
+            <div style="font-size:0.84rem; color:var(--text-sec); margin-top:2px;">Работа в парах • до 2 баллов</div>
+          </div>
+          <span class="badge badge-indigo" id="t1StatusBadge">В процессе</span>
+        </div>
+
+        <div class="math-box">Доказать: 2 + 4 + 6 + ... + 2n = n(n + 1)</div>
+
+        <div class="step-block" id="c1_s1">
+          <div class="step-label"><span>Шаг 1. База индукции (n = 1) · 0,5 б.</span><span id="c1_s1_mark"></span></div>
+          <div style="font-size:0.9rem;">Подставим n = 1 в левую и правую части равенства:</div>
+          <div class="option-grid">
+            <button class="option-btn" onclick="checkBuilder('c1_s1', false, this, 'При n = 1 в левой части берётся только первое слагаемое (2·1 = 2), а справа 1·(1 + 1) = 2.')">
+              Слева: 2 + 4 = 6; Справа: 1 · 2 = 2
+            </button>
+            <button class="option-btn" onclick="checkBuilder('c1_s1', true, this, 'Верно! 2 = 1 · (1 + 1) = 2. База индукции выполнена.')">
+              Слева: 2 · 1 = 2; Справа: 1 · (1 + 1) = 2 (2 = 2)
+            </button>
+          </div>
+          <div class="feedback-msg" id="fb_c1_s1"></div>
+        </div>
+
+        <div class="step-block locked" id="c1_s2">
+          <div class="step-label"><span>Шаг 2. Индуктивное предположение · 0,5 б.</span><span id="c1_s2_mark"></span></div>
+          <div style="font-size:0.9rem;">Какое равенство мы принимаем верным при n = k?</div>
+          <div class="option-grid">
+            <button class="option-btn" onclick="checkBuilder('c1_s2', true, this, 'Отлично! Именно эту сумму мы заменим на k(k + 1) на следующем шаге.')">
+              2 + 4 + 6 + ... + 2k = k(k + 1)
+            </button>
+            <button class="option-btn" onclick="checkBuilder('c1_s2', false, this, 'На 2-м шаге мы просто заменяем букву n на k в исходной формуле.')">
+              2 + 4 + 6 + ... + 2k = k² + 1
+            </button>
+          </div>
+          <div class="feedback-msg" id="fb_c1_s2"></div>
+        </div>
+
+        <div class="step-block locked" id="c1_s3">
+          <div class="step-label"><span>Шаг 3. Индуктивный шаг (n = k + 1) · 1 б.</span><span id="c1_s3_mark"></span></div>
+          <div style="font-size:0.9rem;">
+            Заменим первые k слагаемых на <strong>k(k + 1)</strong> и прибавим следующее чётное число <strong>2(k + 1)</strong>:
+          </div>
+          <div class="option-grid">
+            <button class="option-btn" onclick="checkBuilder('c1_s3', false, this, 'Вынеси общий множитель (k + 1) за скобки из выражения k(k + 1) + 2(k + 1).')">
+              k(k + 1) + 2(k + 1) = k² + 3k + 1
+            </button>
+            <button class="option-btn" onclick="checkBuilder('c1_s3', true, this, 'Браво! Вынесли (k + 1) за скобки и получили (k + 1)((k + 1) + 1). Доказано!')">
+              k(k + 1) + 2(k + 1) = (k + 1)(k + 2)
+            </button>
+          </div>
+          <div class="feedback-msg" id="fb_c1_s3"></div>
+        </div>
+      </div>
+
+      <details class="card">
+        <summary>Дополнительная тренировка: делимость</summary><div class="card-header">
+          <div>
+            <h2 class="card-title">Задача 2. Делимость</h2>
+            <div style="font-size:0.84rem; color:var(--text-sec); margin-top:2px;">По желанию • без дополнительных баллов</div>
+          </div>
+          <span class="badge badge-indigo" id="t2StatusBadge">В процессе</span>
+        </div>
+
+        <div class="math-box">Доказать: 7ⁿ − 1 делится на 6 при любом натуральном n</div>
+
+        <div class="step-block" id="c2_s1">
+          <div class="step-label"><span>Шаг 1. База индукции (n = 1)</span><span id="c2_s1_mark"></span></div>
+          <div class="option-grid">
+            <button class="option-btn" onclick="checkBuilder('c2_s1', true, this, 'Верно! 7¹ − 1 = 6, а 6 делится на 6 нацело.')">
+              При n = 1: 7¹ − 1 = 6 (делится на 6)
+            </button>
+            <button class="option-btn" onclick="checkBuilder('c2_s1', false, this, 'Вспомни: 7 в первой степени равно 7, а не 1.')">
+              При n = 1: 7¹ − 1 = 7 (не делится на 6)
+            </button>
+          </div>
+          <div class="feedback-msg" id="fb_c2_s1"></div>
+        </div>
+
+        <div class="step-block locked" id="c2_s2">
+          <div class="step-label"><span>Шаг 2. Индуктивное предположение</span><span id="c2_s2_mark"></span></div>
+          <div style="font-size:0.9rem;">Что мы принимаем верным при n = k?</div>
+          <div class="option-grid">
+            <button class="option-btn" onclick="checkBuilder('c2_s2', false, this, 'Предполагаем делимость самой разности 7ᵏ − 1, а не числа 7ᵏ.')">
+              7ᵏ делится на 6
+            </button>
+            <button class="option-btn" onclick="checkBuilder('c2_s2', true, this, 'Да! Это предположение мы используем на следующем шаге.')">
+              7ᵏ − 1 делится на 6
+            </button>
+          </div>
+          <div class="feedback-msg" id="fb_c2_s2"></div>
+        </div>
+
+        <div class="step-block locked" id="c2_s3">
+          <div class="step-label"><span>Шаг 3. Индуктивный шаг (n = k + 1)</span><span id="c2_s3_mark"></span></div>
+          <div style="font-size:0.9rem;">
+            Как удобно разложить <strong>7ᵏ⁺¹ − 1</strong>, чтобы выделить <strong>(7ᵏ − 1)</strong>?
+          </div>
+          <div class="option-grid">
+            <button class="option-btn" onclick="checkBuilder('c2_s3', false, this, 'Подсказка: представь 7ᵏ⁺¹ как 7 · 7ᵏ = 6 · 7ᵏ + 7ᵏ.')">
+              7ᵏ⁺¹ − 1 = 7ᵏ + 7 − 1 = (7ᵏ − 1) + 7
+            </button>
+            <button class="option-btn" onclick="checkBuilder('c2_s3', true, this, 'Точно! 6 · 7ᵏ делится на 6, и (7ᵏ − 1) делится на 6 по предположению. Значит, вся сумма делится на 6!')">
+              7ᵏ⁺¹ − 1 = 7 · 7ᵏ − 1 = 6 · 7ᵏ + (7ᵏ − 1)
+            </button>
+          </div>
+          <div class="feedback-msg" id="fb_c2_s3"></div>
+        </div>
+      </details>
+
+      <div class="card"><div class="card-header"><h2 class="card-title">Найди сломанную костяшку</h2><span class="badge badge-indigo">23–30 мин • 2 балла</span></div><p>После короткой паузы проверьте рассуждение в группе. Каждый выбирает ответы самостоятельно.</p><div class="math-box">«Любое натуральное n равно n + 1. Пусть k = k + 1. Прибавим 1: k + 1 = (k + 1) + 1. Значит, утверждение верно для всех n».</div><div id="errorQuestions"></div><div id="errorFeedback" class="feedback-msg" role="status"></div><button id="errorSubmit" class="btn btn-primary btn-block" onclick="submitError()">Проверить два ответа</button></div><button class="btn btn-primary btn-block" onclick="switchTab('tab3')">
+        Перейти к Этапу 3: ФО →
+      </button>
+    </section>
+
+    <section id="tab3" class="section-panel">
+      <p class="input-label">30–41 минута • Самостоятельная работа</p><div class="honesty-info-box">🤝 Во время ФО оставайся на странице. Каждое скрытие страницы дольше 3 секунд фиксируется: первые два — предупреждения, с третьего — однократный штраф −1 балл к общему результату. Скрытием может быть переключение вкладки или приложения.</div><div class="honesty-banner" id="honestyWarningBanner" role="status"><strong id="honestyWarningText"></strong></div><div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Формативное оценивание (ФО)</h2>
+          <span class="badge badge-indigo">до 6 б.</span>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label" for="studentNameInput">Фамилия и Имя (9 «Б»):</label>
+          <input type="text" id="studentNameInput" class="text-input" placeholder="Например: Алимов Арман" oninput="saveStudentName(this.value)">
+        </div>
+
+        <div class="input-label">Самостоятельная работа • 30–41 минута</div>
+        <div style="font-size:0.8rem; color:var(--text-muted);">Конструктор — 2 балла; анализ ошибки — 2 балла; самостоятельная работа — 6 баллов. Всего — 10 баллов.</div>
+      </div>
+
+      <div class="card" id="sorTaskCard">
+        <div class="card-header">
+          <h2 class="card-title" id="sorTaskTitle">Самостоятельное доказательство</h2>
+          <span class="badge badge-indigo" id="sorScoreBadge">0 / 6 б.</span>
+        </div>
+
+        <div class="math-box" id="sorStatement"></div>
+
+        <div id="sorQuestions"></div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="honestyCheckbox" onchange="toggleHonestyCheck(this.checked)">
+          <span>Подтверждаю, что выполнил(а) ФО самостоятельно и честно («Адал Азамат»).</span>
+        </label>
+
+        <div class="feedback-msg" id="sorSubmitAlert"></div>
+
+        <button class="btn btn-success btn-block" id="submitSorBtn" onclick="submitSor()">
+          Завершить ФО и получить код результата
+        </button>
+      </div>
+    </section>
+
+    <section id="tab4" class="section-panel">
+      <p class="input-label">41–45 минут • Итог</p><div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Рефлексия «Лестница индукции»</h2>
+          <span class="badge badge-green">Самооценка</span>
+        </div>
+        <p style="margin-top:0; font-size:0.88rem; color:var(--text-sec);">
+          Нажми на ступень, которая точнее всего отражает твой результат на уроке сегодня:
+        </p>
+
+        <div class="ladder-wrap">
+          <div class="ladder-step" id="lad1" onclick="selectLadder(1)">
+            <div class="ladder-badge">1</div>
+            <div>
+              <div style="font-weight:700; font-size:0.93rem;">Ступень 1. База освоена</div>
+              <div style="font-size:0.82rem; color:var(--text-sec);">Понимаю «принцип домино» и умею проверять базу n = 1.</div>
+            </div>
+          </div>
+          <div class="ladder-step" id="lad2" onclick="selectLadder(2)">
+            <div class="ladder-badge">2</div>
+            <div>
+              <div style="font-weight:700; font-size:0.93rem;">Ступень 2. Уверенный шаг</div>
+              <div style="font-size:0.82rem; color:var(--text-sec);">Умею выполнять переход n = k + 1 по алгоритму с опорой.</div>
+            </div>
+          </div>
+          <div class="ladder-step" id="lad3" onclick="selectLadder(3)">
+            <div class="ladder-badge">3</div>
+            <div>
+              <div style="font-weight:700; font-size:0.93rem;">Ступень 3. Мастер индукции</div>
+              <div style="font-size:0.82rem; color:var(--text-sec);">Могу самостоятельно доказать утверждение и найти ошибку в софизме.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="teacher-ticket">
+        <div class="ticket-header">
+          <div>
+            <div style="font-size:0.74rem; text-transform:uppercase; color:#c7d2fe; letter-spacing:0.05em;">Мой результат • 9 «Б»</div>
+            <div style="font-size:1.1rem; font-weight:800; margin-top:2px;" id="ticketStudentName">Ученик не указан</div>
+          </div>
+          <div class="ticket-code" id="ticketVerifyCode">9B-MMI-0000</div>
+        </div>
+
+        <div class="ticket-grid">
+          <div class="ticket-item">
+            <div class="ticket-item-label">Конструктор (пары)</div>
+            <div class="ticket-item-val" id="ticketBuilderScore">0 / 2 б.</div>
+          </div>
+          <div class="ticket-item">
+            <div class="ticket-item-label">ФО (<span id="ticketLevelLabel">6 заданий</span>)</div>
+            <div class="ticket-item-val" id="ticketSorScore">0 / 6 б.</div>
+          </div>
+          <div class="ticket-item">
+            <div class="ticket-item-label">Рефлексия</div>
+            <div class="ticket-item-val" id="ticketLadderVal">Не выбрана</div>
+          </div>
+          <div class="ticket-item">
+            <div class="ticket-item-label">Анализ ошибки</div>
+            <div class="ticket-item-val" id="ticketBlurCount">0 / 2 б.</div>
+          </div>
+        <div class="ticket-item"><div class="ticket-item-label">Скрытия страницы во время ФО</div><div class="ticket-item-val" id="ticketAwayCount">0</div></div><div class="ticket-item"><div class="ticket-item-label">Штраф за нарушение правила</div><div class="ticket-item-val" id="ticketPenalty">0 б.</div></div></div>
+
+        <div class="ticket-total">
+          <div>
+            <div style="font-size:0.78rem; color:#a7f3d0; font-weight:700;">ИТОГО ЗА ИНТЕРАКТИВНУЮ ЧАСТЬ:</div>
+            <div style="font-size:0.74rem; color:#d1fae5;">Покажи этот экран учителю</div>
+          </div>
+          <div style="font-size:1.35rem; font-weight:900; color:#ffffff;" id="ticketGrandTotal">0 / 10 б.</div>
+        </div>
+
+        <div class="ticket-honesty">
+          <span>🛡️ Соблюдение правила работы:</span>
+          <strong id="ticketHonestyStatus" style="color:#fde68a;">В процессе</strong>
+        </div>
+      </div>
+
+      <div class="reset-footer">
+        <button class="reset-link" onclick="openResetModal()">Сбросить все ответы и начать заново</button>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="modal-backdrop" id="resetModal">
+    <div class="modal-box">
+      <h3 style="margin:0 0 8px; font-size:1.05rem;">Сбросить прогресс урока?</h3>
+      <p style="margin:0 0 16px; font-size:0.9rem; color:var(--text-sec);">
+        Все выбранные ответы, баллы за конструктор и ФО будут очищены.
+      </p>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button class="btn btn-outline btn-sm" onclick="closeResetModal()">Отмена</button>
+        <button class="btn btn-primary btn-sm" onclick="confirmResetAll()">Да, очистить</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ===== СОСТОЯНИЕ ===== */
+    const STORAGE_KEY = "mmi_9b_open_v4";
+    const BUILDER_WEIGHTS = { c1_s1: 0.5, c1_s2: 0.5, c1_s3: 1, c2_s1: 0, c2_s2: 0, c2_s3: 0 };
+    const BUILDER_MAX = 2;
+
+    const defaultState = {
+      activeTab: "tab1",
+      studentName: "",
+      builder: { c1_s1: false, c1_s2: false, c1_s3: false, c2_s1: false, c2_s2: false, c2_s3: false },
+      sorLevel: "A",
+      sorAnswers: { A: [], B: [], C: [] },
+      sorSubmitted: false,
+      errorAnswers: [null, null],
+      errorSubmitted: false,
+      honestyChecked: false,
+      tabSwitches: 0,
+      ladderStep: null,
+      sessionSalt: Math.floor(1000 + Math.random() * 9000)
+    };
+
+    let state = loadState();
+
+    function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return clone(defaultState);
+        return Object.assign(clone(defaultState), JSON.parse(raw));
+      } catch (e) { return clone(defaultState); }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      updateAllUI();
+    }
+
+    function fmt(n) { return String(Math.round(n * 10) / 10).replace(".", ","); }
+
+    /* ===== БАНК ЗАДАНИЙ ФО =====
+       В каждом вопросе o[0] — правильный ответ. Порядок показа перемешивается
+       индивидуально для каждого ученика. 1 правильный ответ = 1 балл. */
+const SOR_DATA = {"A": {"title": "Самостоятельное доказательство • 6 баллов", "statement": "Докажи: 1 + 2 + … + n = <span class=\"frac\"><span class=\"frac-top\">n(n + 1)</span><span class=\"frac-bot\">2</span></span>, n ≥ 1.", "questions": [{"label": "Часть 1. База", "text": "Проверь равенство при n = 1:", "o": ["1 = 1·(1 + 1)/2 = 1", "1 + 2 = 1·2/2", "1 = 1/2"]}, {"label": "Часть 2. Предположение", "text": "Какое равенство принимаем для произвольного k ≥ 1?", "o": ["1 + 2 + … + k = k(k + 1)/2", "1 + 2 + … + k = k²/2", "1 + 2 + … + k + 1 = k(k + 1)/2"]}, {"label": "Часть 3. Следующее слагаемое", "text": "Что добавляем к первым k слагаемым?", "o": ["k + 1", "k", "2k + 1"]}, {"label": "Часть 4. Применение предположения", "text": "Чем заменяем сумму первых k слагаемых в переходе?", "o": ["k(k + 1)/2", "(k + 1)(k + 2)/2", "k + 1"]}, {"label": "Часть 5. Преобразование", "text": "Упрости k(k + 1)/2 + (k + 1):", "o": ["(k + 1)(k + 2)/2", "(k + 1)²/2", "k(k + 2)/2"]}, {"label": "Часть 6. Вывод", "text": "Как завершить доказательство?", "o": ["База верна, переход обоснован для каждого k ≥ 1; по ММИ равенство верно для всех натуральных n ≥ 1", "Проверили несколько случаев, поэтому формула верна для всех n", "Предположение само доказывает формулу"]}]}};
+    // Индивидуальное перемешивание вариантов (чтобы соседи по парте не копировали позиции)
+    function mulberry32(a) {
+      return function () {
+        a |= 0; a = a + 0x6D2B79F5 | 0;
+        let t = Math.imul(a ^ a >>> 15, 1 | a);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      };
+    }
+    function optionOrder(lvl, qIdx, n) {
+      const rnd = mulberry32(state.sessionSalt * 131 + qIdx * 17 + lvl.charCodeAt(0));
+      const arr = Array.from({ length: n }, (_, i) => i);
+      for (let i = n - 1; i > 0; i--) {
+        const j = Math.floor(rnd() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function sorMax(lvl) { return SOR_DATA[lvl].questions.length; }
+
+    /* ===== НАВИГАЦИЯ ===== */
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      document.querySelectorAll(".section-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      const panel = document.getElementById(tabId);
+      const btn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (panel) panel.classList.add("active");
+      if (btn) btn.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      saveState();
+    }
+
+    /* ===== ЭТАП 1: ДОМИНО ===== */
+    let dominoTimers = [];
+
+    function resetDomino() {
+      dominoTimers.forEach(t => clearTimeout(t));
+      dominoTimers = [];
+      document.getElementById("dominoRow").classList.remove("broken-gap");
+      for (let i = 1; i <= 6; i++) document.getElementById("dom" + i).classList.remove("fallen", "stopped");
+      document.getElementById("dominoCaption").textContent = "Нажми «Толкнуть №1», чтобы запустить индукцию!";
+    }
+
+    function runDomino(withBreak) {
+      resetDomino();
+      const row = document.getElementById("dominoRow");
+      const caption = document.getElementById("dominoCaption");
+      if (withBreak) {
+        row.classList.add("broken-gap");
+        caption.textContent = "Проверяем: база (№1) толкнута, но шаг 3 → 4 разорван...";
+        [1, 2, 3].forEach((num, idx) => {
+          dominoTimers.push(setTimeout(() => {
+            document.getElementById("dom" + num).classList.add("fallen");
+            if (num === 3) {
+              document.getElementById("dom4").classList.add("stopped");
+              caption.textContent = "Цепочка остановилась! Без индуктивного шага (k → k + 1) домино №4..n не падают.";
+            }
+          }, idx * 240));
+        });
+      } else {
+        caption.textContent = "База (№1) упала + каждый шаг передаётся дальше → падает вся цепочка!";
+        [1, 2, 3, 4, 5, 6].forEach((num, idx) => {
+          dominoTimers.push(setTimeout(() => document.getElementById("dom" + num).classList.add("fallen"), idx * 210));
+        });
+      }
+    }
+
+    function toggleExample() {
+      const body = document.getElementById("exampleBody");
+      const isOpen = body.classList.toggle("open");
+      document.getElementById("exampleArrow").textContent = isOpen ? "▲" : "▼";
+      document.getElementById("exampleBtn").setAttribute("aria-expanded", String(isOpen));
+    }
+
+    /* ===== ЭТАП 2: КОНСТРУКТОР ===== */
+    function checkBuilder(stepKey, isCorrect, btnEl, message) {
+      if (state.builder[stepKey]) return;
+      const box = document.getElementById(stepKey);
+      const fb = document.getElementById("fb_" + stepKey);
+      box.querySelectorAll(".option-btn").forEach(b => b.classList.remove("correct", "wrong"));
+      fb.textContent = message;
+      fb.classList.add("show");
+      if (isCorrect) {
+        btnEl.classList.add("correct");
+        fb.classList.remove("hint");
+        fb.classList.add("ok");
+        state.builder[stepKey] = true;
+        saveState();
+      } else {
+        btnEl.classList.add("wrong");
+        fb.classList.remove("ok");
+        fb.classList.add("hint");
+      }
+    }
+
+    function renderBuilderState() {
+      const b = state.builder;
+      const lock = (id, locked) => document.getElementById(id).classList.toggle("locked", locked);
+      lock("c1_s2", !b.c1_s1);
+      lock("c1_s3", !b.c1_s2);
+      lock("c2_s2", !b.c2_s1);
+      lock("c2_s3", !b.c2_s2);
+
+      Object.keys(b).forEach(key => {
+        const box = document.getElementById(key);
+        const mark = document.getElementById(key + "_mark");
+        box.classList.toggle("solved", !!b[key]);
+        box.querySelectorAll(".option-btn").forEach(btn => { btn.disabled = !!b[key]; });
+        if (mark) mark.textContent = b[key] ? "✅" : "";
+      });
+
+      const t1Done = b.c1_s1 && b.c1_s2 && b.c1_s3;
+      const t2Done = b.c2_s1 && b.c2_s2 && b.c2_s3;
+      const b1 = document.getElementById("t1StatusBadge");
+      b1.textContent = t1Done ? "Выполнено (+2 б.)" : "В процессе";
+      b1.className = t1Done ? "badge badge-green" : "badge badge-indigo";
+      const b2 = document.getElementById("t2StatusBadge");
+      b2.textContent = t2Done ? "Выполнено" : "В процессе";
+      b2.className = t2Done ? "badge badge-green" : "badge badge-indigo";
+    }
+
+    /* ===== ЭТАП 3: ФО И «АДАЛ АЗАМАТ» ===== */
+    // Засчитывается только реальный уход со страницы дольше 3 секунд.
+    // Поворот экрана, клавиатура, адресная строка и шторка уведомлений не считаются.
+    function saveStudentName(val) {
+      state.studentName = val;
+      saveState();
+    }
+
+    function selectLevel(lvl) {
+      if (state.sorSubmitted) return;
+      state.sorLevel = lvl;
+      saveState();
+    }
+
+    function renderSorCard() {
+      const lvl = state.sorLevel;
+      const data = SOR_DATA[lvl];
+      const answers = state.sorAnswers[lvl];
+
+
+
+      document.getElementById("sorTaskTitle").textContent = data.title;
+      document.getElementById("sorStatement").innerHTML = data.statement;
+
+      const wrap = document.getElementById("sorQuestions");
+      wrap.innerHTML = "";
+      data.questions.forEach((q, qi) => {
+        const box = document.createElement("div");
+        box.className = "step-block";
+
+        const label = document.createElement("div");
+        label.className = "step-label";
+        label.innerHTML = "<span>" + q.label + " · 1 б.</span>";
+        box.appendChild(label);
+
+        const txt = document.createElement("div");
+        txt.style.fontSize = "0.9rem";
+        txt.textContent = q.text;
+        box.appendChild(txt);
+
+        const grid = document.createElement("div");
+        grid.className = "option-grid";
+        optionOrder(lvl, qi, q.o.length).forEach(origIdx => {
+          const btn = document.createElement("button");
+          btn.className = "option-btn";
+          btn.textContent = q.o[origIdx];
+          if (answers[qi] === origIdx) btn.classList.add("picked");
+          if (state.sorSubmitted) {
+            btn.disabled = true;
+            if (origIdx === 0) btn.classList.add("correct");
+            else if (answers[qi] === origIdx) btn.classList.add("wrong");
+          } else {
+            btn.onclick = () => {
+              state.sorAnswers[lvl][qi] = origIdx;
+              saveState();
+            };
+          }
+          grid.appendChild(btn);
+        });
+        box.appendChild(grid);
+        wrap.appendChild(box);
+      });
+
+      document.getElementById("honestyCheckbox").checked = state.honestyChecked;
+      document.getElementById("honestyCheckbox").disabled = state.sorSubmitted;
+      document.getElementById("submitSorBtn").disabled = state.sorSubmitted;
+
+
+    }
+
+    function toggleHonestyCheck(checked) {
+      state.honestyChecked = checked;
+      saveState();
+    }
+
+    function submitSor() {
+      if (state.sorSubmitted) return;
+      const alertBox = document.getElementById("sorSubmitAlert");
+      const lvl = state.sorLevel;
+      const answers = state.sorAnswers[lvl];
+      const total = sorMax(lvl);
+
+      if (!state.studentName.trim()) {
+        alertBox.textContent = "Пожалуйста, впиши свою Фамилию и Имя перед завершением ФО.";
+        alertBox.className = "feedback-msg show hint";
+        document.getElementById("studentNameInput").focus();
+        return;
+      }
+      for (let i = 0; i < total; i++) {
+        if (answers[i] === undefined || answers[i] === null) {
+          alertBox.textContent = "Ответь на все части задания (не хватает: часть " + (i + 1) + ").";
+          alertBox.className = "feedback-msg show hint";
+          return;
         }
-    </script>
+      }
+      if (!state.honestyChecked) {
+        alertBox.textContent = "Отметь галочку подтверждения самостоятельной работы («Адал Азамат»).";
+        alertBox.className = "feedback-msg show hint";
+        return;
+      }
+
+      state.sorSubmitted = true;
+
+      alertBox.textContent = "Ответы проверены! Переходим к твоему результату.";
+      alertBox.className = "feedback-msg show ok";
+      saveState();
+      setTimeout(() => switchTab("tab4"), 650);
+    }
+
+    /* ===== ЭТАП 4: БАЛЛЫ И КАРТОЧКА ===== */
+    function selectLadder(step) {
+      state.ladderStep = step;
+      saveState();
+    }
+
+    function calculateScores() {
+      let builderScore = 0;
+      Object.keys(BUILDER_WEIGHTS).forEach(k => { if (state.builder[k]) builderScore += BUILDER_WEIGHTS[k]; });
+
+      const lvl = state.sorLevel;
+      const data = SOR_DATA[lvl];
+      const answers = state.sorAnswers[lvl];
+      let sorScore = 0;
+      if (state.sorSubmitted) {
+        data.questions.forEach((q, i) => { if (answers[i] === 0) sorScore += 1; });
+      }
+      // Мягкий штраф: −1 балл только при 3 и более реальных уходах (>3 сек)
+
+
+      const penalty = state.tabSwitches >= 3 ? 1 : 0;
+      const sorMaxPts = sorMax(lvl);
+      return {
+        penalty,
+        builderScore,
+        sorScore,
+        sorMax: sorMaxPts,
+        errorScore: state.errorSubmitted ? state.errorAnswers.filter(x => x === 0).length : 0,
+        total: Math.max(0, builderScore + sorScore + (state.errorSubmitted ? state.errorAnswers.filter(x => x === 0).length : 0) - penalty),
+        maxPossible: BUILDER_MAX + sorMaxPts + 2
+      };
+    }
+
+    function honestyTag() { return state.tabSwitches >= 3 ? "P" + state.tabSwitches : "W" + state.tabSwitches; }
+
+    function generateVerifyCode(scores) {
+      const nameClean = (state.studentName || "").trim().toUpperCase();
+      const initials = nameClean.split(/\s+/).map(w => w[0] || "").join("").slice(0, 2) || "XX";
+      const pts = String(Math.round(scores.total * 10)); // 7,5 → 75
+      return "9B-" + initials + state.sorLevel + "-" + pts + "-" + honestyTag() + "-" + state.sessionSalt;
+    }
+
+    function updateAllUI() {
+      const nameInput = document.getElementById("studentNameInput");
+      if (nameInput && nameInput.value !== state.studentName) nameInput.value = state.studentName;
+
+      renderBuilderState();
+      renderSorCard();
+
+      [1, 2, 3].forEach(n => {
+        const el = document.getElementById("lad" + n);
+        if (el) el.classList.toggle("chosen", state.ladderStep === n);
+      });
+
+      const s = calculateScores();
+      document.getElementById("totalScoreDisplay").textContent = fmt(s.total) + " / " + s.maxPossible;
+      document.getElementById("sorScoreBadge").textContent = fmt(s.sorScore) + " / " + s.sorMax + " б.";
+
+      document.getElementById("ticketStudentName").textContent = state.studentName.trim() || "Фамилия Имя (укажи в Этапе 3)";
+      document.getElementById("ticketVerifyCode").textContent = generateVerifyCode(s);
+      document.getElementById("ticketBuilderScore").textContent = fmt(s.builderScore) + " / " + BUILDER_MAX + " б.";
+      document.getElementById("ticketLevelLabel").textContent = "6 заданий";
+      document.getElementById("ticketSorScore").textContent = fmt(s.sorScore) + " / " + s.sorMax + " б.";
+      document.getElementById("ticketGrandTotal").textContent = fmt(s.total) + " / " + s.maxPossible + " б.";
+
+      const ladderNames = { 1: "🥉 Ступень 1 (База)", 2: "🥈 Ступень 2 (Шаг)", 3: "🥇 Ступень 3 (Мастер)" };
+      document.getElementById("ticketLadderVal").textContent = state.ladderStep ? ladderNames[state.ladderStep] : "Не выбрана";
+
+      document.getElementById("ticketBlurCount").textContent = s.errorScore + " / 2 б.";
+      document.getElementById("ticketAwayCount").textContent = String(state.tabSwitches);
+      document.getElementById("ticketPenalty").textContent = s.penalty ? "−1 б. (однократно)" : "0 б.";
+      const status = document.getElementById("ticketHonestyStatus");
+      status.textContent = s.penalty ? "Нарушено правило: 3 и более скрытий страницы" : (state.tabSwitches ? "Предупреждений: " + state.tabSwitches + " из 2" : "Скрытия страницы не зафиксированы");
+      status.style.color = s.penalty ? "#fdba74" : "#a7f3d0";
+      const banner = document.getElementById("honestyWarningBanner");
+      banner.classList.toggle("visible", state.tabSwitches > 0);
+      document.getElementById("honestyWarningText").textContent = s.penalty
+        ? "Зафиксировано скрытий страницы: " + state.tabSwitches + ". Применён однократный штраф −1 балл."
+        : "Предупреждение " + state.tabSwitches + " из 2. Оставайся на странице до завершения ФО.";
+      renderError();
+    }
+
+    /* ===== СБРОС ===== */
+    function openResetModal() { document.getElementById("resetModal").classList.add("open"); }
+    function closeResetModal() { document.getElementById("resetModal").classList.remove("open"); }
+
+    function confirmResetAll() {
+      clearTimeout(awayTimer); hiddenAt = null; awayCounted = false;
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      state = clone(defaultState);
+      state.sessionSalt = Math.floor(1000 + Math.random() * 9000);
+
+      document.getElementById("sorSubmitAlert").classList.remove("show");
+      document.querySelectorAll(".feedback-msg").forEach(el => el.classList.remove("show"));
+      document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("correct", "wrong"));
+      closeResetModal();
+      switchTab("tab1");
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      switchTab(state.activeTab || "tab1");
+      updateAllUI();
+    });
+  
+const ERROR_DATA = [
+ {text:"Что даёт проверка при n = 1?",o:["1 ≠ 2: база неверна","1 = 2: база верна","Базу проверять не нужно"]},
+ {text:"Почему вывод не доказан?",o:["Без истинной базы условного перехода недостаточно","Нельзя прибавлять 1 к обеим частям равенства","Достаточно проверить n = 2 вместо n = 1"]}
+];
+function renderError(){
+ const wrap=document.getElementById('errorQuestions');wrap.innerHTML='';
+ ERROR_DATA.forEach((q,i)=>{
+  const box=document.createElement('div');box.className='step-block';
+  const title=document.createElement('div');title.className='step-label';title.textContent=(i+1)+'. '+q.text+' · 1 б.';box.appendChild(title);
+  const grid=document.createElement('div');grid.className='option-grid';
+  optionOrder('E',i,q.o.length).forEach(j=>{const btn=document.createElement('button');btn.className='option-btn';btn.textContent=q.o[j];
+   if(state.errorAnswers[i]===j)btn.classList.add('picked');
+   if(state.errorSubmitted){btn.disabled=true;if(j===0)btn.classList.add('correct');else if(state.errorAnswers[i]===j)btn.classList.add('wrong');}
+   btn.onclick=()=>{if(state.errorSubmitted)return;state.errorAnswers[i]=j;saveState();};grid.appendChild(btn);
+  });box.appendChild(grid);wrap.appendChild(box);
+ });
+ document.getElementById('errorSubmit').disabled=state.errorSubmitted;
+ if(state.errorSubmitted){const f=document.getElementById('errorFeedback');f.className='feedback-msg show ok';f.textContent='Результат: '+state.errorAnswers.filter(x=>x===0).length+' / 2. При n = 1 получаем 1 ≠ 2. Без истинной базы доказательство не состоялось.';}
+}
+function submitError(){if(state.errorSubmitted)return;const f=document.getElementById('errorFeedback');if(state.errorAnswers.some(x=>x===null)){f.className='feedback-msg show hint';f.textContent='Выбери ответ на оба вопроса.';return;}state.errorSubmitted=true;saveState();}
+
+// Count only visibility changes during the independent assessment.
+const AWAY_THRESHOLD_MS = 3000;
+let hiddenAt = null, awayCounted = false, awayTimer = null;
+function watchingAssessment() { return state.activeTab === 'tab3' && !state.sorSubmitted; }
+function registerAway() {
+ if (awayCounted || hiddenAt === null || !watchingAssessment()) return;
+ awayCounted = true;
+ state.tabSwitches = (Number(state.tabSwitches) || 0) + 1;
+ saveState();
+}
+document.addEventListener('visibilitychange', () => {
+ if (document.visibilityState === 'hidden') {
+  if (!watchingAssessment() || hiddenAt !== null) return;
+  hiddenAt = Date.now(); awayCounted = false;
+  awayTimer = setTimeout(() => {
+   if (hiddenAt !== null && document.visibilityState === 'hidden' && Date.now() - hiddenAt > AWAY_THRESHOLD_MS) registerAway();
+  }, AWAY_THRESHOLD_MS + 100);
+ } else {
+  clearTimeout(awayTimer);
+  if (hiddenAt !== null && Date.now() - hiddenAt > AWAY_THRESHOLD_MS) registerAway();
+  hiddenAt = null; awayCounted = false;
+ }
+});
+</script>
 </body>
 </html>
